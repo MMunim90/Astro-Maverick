@@ -1,13 +1,98 @@
+
 ---
 interface Props {
     name: string
 }
 
-const {name} = Astro.props;
+const { name } = Astro.props;
 const year = new Date().getFullYear();
+
+const socials = [
+    { label: 'GitHub', url: 'https://github.com/MMunim90' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@learnlogicwithmunim' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/m-munim' },
+    { label: 'Portfolio', url: 'https://mmunim.netlify.app/' },
+];
 ---
 
-
 <footer class="site-footer">
-    <p>© {year} {name} . Read Maverick</p>
+    <div class="footer-content">
+        <p class="copyright">
+            © {year} <span>{name}</span>. All rights reserved.
+        </p>
+
+        <nav class="social-links" aria-label="Social links">
+            {socials.map((social) => (
+                <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {social.label}
+                </a>
+            ))}
+        </nav>
+    </div>
 </footer>
+
+<style>
+    .site-footer {
+        width: 100%;
+        border-top: 1px solid var(--border-color, currentColor);
+        opacity: 0.85;
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .copyright {
+        font-size: 13px;
+        color: inherit;
+        opacity: 0.7;
+    }
+
+    .copyright span {
+        font-weight: 600;
+    }
+
+    .social-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+
+    .social-links a {
+        color: inherit;
+        opacity: 0.7;
+        font-size: 13px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .social-links a:hover {
+        opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+        .footer-content {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            padding: 22px 16px;
+        }
+
+        .social-links {
+            justify-content: center;
+            gap: 18px;
+        }
+    }
+</style>

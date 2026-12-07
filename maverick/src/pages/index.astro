@@ -1,26 +1,53 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title="Home">
-  <section class="hero">
-    <h1>Hi, I'm {site.name} 👋</h1>
-    <p class="muted">{site.role}</p>
-    <p>{site.bio}</p>
+<BaseLayout title="Blog">
+    <section class="blog-home">
+        <div class="blog-header">
+            <span class="eyebrow">THE BLOG</span>
+            <h1>Thoughts, ideas &amp; tutorials.</h1>
+            <p class="muted">
+                Welcome to my blog. I share knowledge, experiences,
+                and things I'm learning along the way.
+            </p>
+        </div>
 
-	{site.openToWork && <span class="tag">✅ Open to work</span>}
-
-    <ul class="socials">
-      {
-        site.socials.map((social) => (
-          <li>
-            <a href={social.url}>{social.label}</a>
-          </li>
-        ))
-      }
-    </ul>
-
-	<a href="/blog" class="btn">Read my blogs →</a>
-  </section>
+        <!-- Add your blog listing component here -->
+    </section>
 </BaseLayout>
+
+<style>
+    .blog-home {
+        padding: 60px 0;
+    }
+
+    .blog-header {
+        max-width: 650px;
+        margin-bottom: 40px;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        opacity: 0.6;
+    }
+
+    h1 {
+        margin-top: 14px;
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        line-height: 1.15;
+    }
+
+    .blog-header p {
+        margin-top: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        opacity: 0.7;
+    }
+</style>
