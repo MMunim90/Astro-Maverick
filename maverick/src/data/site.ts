@@ -1,7 +1,7 @@
 export const site = {
     name: 'MMunim',
-    role: 'Web Developer',
-    bio: 'I’m a Competitive Programmer and MERN Stack Developer',
+    role: 'Software Developer',
+    bio: 'I’m a Competitive Programmer and Software Developer',
     openToWork: true,
     socials: [
         {label: 'GitHub', url: 'https://github.com/MMunim90'},

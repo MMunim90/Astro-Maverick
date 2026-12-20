@@ -10,14 +10,46 @@ import { site } from '../data/site';
         <div class="nav-links">
             <a href="/blog" class="nav-link">Blog</a>
 
-            <button
-                id="theme-toggle"
-                class="theme-toggle"
-                aria-label="Toggle theme"
-                title="Toggle theme"
-            >
-                🌓
-            </button>
+            <label class="theme-toggle swap swap-rotate" title="Toggle theme">
+                <input
+                    id="theme-toggle"
+                    type="checkbox"
+                    aria-label="Switch to dark mode"
+                />
+
+                <!-- Sun icon: Light Mode -->
+                <svg
+                    class="swap-on"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+
+                <!-- Moon icon: Dark Mode -->
+                <svg
+                    class="swap-off"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.803.397Z" />
+                </svg>
+            </label>
         </div>
     </nav>
 </header>
@@ -67,23 +99,71 @@ import { site } from '../data/site';
         opacity: 1;
     }
 
+    /* Theme Toggle */
     .theme-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        position: relative;
+        display: inline-grid;
+        place-items: center;
         width: 36px;
         height: 36px;
         border: 1px solid var(--border-color, currentColor);
         border-radius: 8px;
         background: transparent;
         color: var(--text);
-        font-size: 16px;
         cursor: pointer;
-        transition: opacity 0.2s ease;
+        overflow: hidden;
+        transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            opacity 0.2s ease;
     }
 
     .theme-toggle:hover {
-        opacity: 0.65;
+        opacity: 0.7;
+    }
+
+    .theme-toggle svg {
+        grid-area: 1 / 1;
+        transition:
+            transform 0.35s ease,
+            opacity 0.25s ease;
+    }
+
+    .theme-toggle .swap-on {
+        opacity: 0;
+        transform: rotate(-45deg) scale(0.5);
+    }
+
+    .theme-toggle .swap-off {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+
+    .theme-toggle input {
+        appearance: none;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .theme-toggle:has(input:checked) .swap-on {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+
+    .theme-toggle:has(input:checked) .swap-off {
+        opacity: 0;
+        transform: rotate(45deg) scale(0.5);
+    }
+
+    .theme-toggle:focus-within {
+        outline: 2px solid var(--accent, currentColor);
+        outline-offset: 3px;
     }
 
     @media (max-width: 480px) {
@@ -95,22 +175,45 @@ import { site } from '../data/site';
             gap: 16px;
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        .theme-toggle,
+        .theme-toggle svg {
+            transition: none;
+        }
+    }
 </style>
 
 <script>
     const root = document.documentElement;
-    const toggle = document.getElementById('theme-toggle');
+    const toggle = document.getElementById('theme-toggle') as HTMLInputElement;
 
+    // Restore saved theme
     const saved = localStorage.getItem('theme');
+    const initialTheme = saved === 'dark' ? 'dark' : 'light';
 
-    if (saved) {
-        root.dataset.theme = saved;
-    }
+    root.dataset.theme = initialTheme;
+    toggle.checked = initialTheme === 'dark';
 
-    toggle?.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    toggle.setAttribute(
+        'aria-label',
+        initialTheme === 'dark'
+            ? 'Switch to light mode'
+            : 'Switch to dark mode'
+    );
+
+    // Toggle theme
+    toggle.addEventListener('change', () => {
+        const next = toggle.checked ? 'dark' : 'light';
 
         root.dataset.theme = next;
         localStorage.setItem('theme', next);
+
+        toggle.setAttribute(
+            'aria-label',
+            next === 'dark'
+                ? 'Switch to light mode'
+                : 'Switch to dark mode'
+        );
     });
 </script>
